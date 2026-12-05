@@ -40,6 +40,8 @@ Ne jamais nommer un dossier du site `icons/` : Apache réserve cette adresse pou
 
 Le site (`site/`) est hébergé chez Infomaniak, dans `sites/manastria.fr/mydevoirs` ; `mydevoirs.manastria.fr` est un alias du site `manastria.fr` (aiguillage dans `../sio-accueil`). Publication à la main, pousser `master` ne suffit pas : `scripted/publier-site.sh --essai`, puis `scripted/publier-site.sh`.
 
+L’en-tête, les couleurs et les polices des titres suivent la charte manastria (`../sio-accueil/CHARTE.md`) ; le texte reste en Atkinson Hyperlegible. L’en-tête est écrit dans chaque page : le reporter dans `index.html` et `confidentialite.html`.
+
 ## Documentation
 
 - La documentation est dans `docs/`, en Markdown. Les images du README sont dans `docs/images/`.

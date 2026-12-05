@@ -1,29 +1,33 @@
 /* MyDevoirs — feuille de style du site de présentation.
-   Charte reprise de « Petits outils pour apprendre » : encre bleue, accent jaune,
-   Atkinson Hyperlegible hébergée avec le site (aucun appel extérieur).
+   Charte manastria (signature bleue, frise, framboise de l’outil) ; le texte reste en
+   Atkinson Hyperlegible, hébergée avec le site (aucun appel extérieur).
    Pensé pour la lecture : texte sur fond uni, lignes courtes, pas de texte justifié. */
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;
   src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;
   src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
 
+@font-face{font-family:"Atkinson Next";font-style:normal;font-weight:700;font-display:swap;
+  src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Next";font-style:normal;font-weight:800;font-display:swap;
+  src:url(fonts/atkinson-hyperlegible-next-latin-800-normal.woff2) format("woff2")}
+
 :root{
-  --bg:#f1f3f8; --surface:#ffffff; --fg:#16203a; --muted:#59637f; --line:#d8ddea;
-  --ink:#213a86; --ink-fg:#ffffff; --ink-soft:#e2e8fb;
+  --bleu:#1e486f; --creme:#f7f2e8; --outil:#a8305a;
+  --bg:#f7f2e8; --surface:#fffdf8; --fg:#1c2b3a; --muted:#4f5b69; --line:#ded3bd;
+  --ink:#1e486f; --ink-fg:#ffffff; --ink-soft:#ece4d3; --rule-strong:#c9bb9d;
   --accent:#ffc83d; --accent-fg:#3b2a00; --accent-soft:#fff3cf;
-  --rule:#dde3f4; --rule-strong:#b3c0ea; --margin:#e0656b;
   --font:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --titres:"Atkinson Next",var(--font);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#10131b; --surface:#191d29; --fg:#e8ebf4; --muted:#9ca5be; --line:#2c3345;
-  --ink:#8ea9ff; --ink-fg:#0f1530; --ink-soft:#232d52;
-  --accent:#ffc83d; --accent-fg:#3b2a00; --accent-soft:#3a3016;
-  --rule:#252d42; --rule-strong:#35416a; --margin:#b9545a; color-scheme:dark}}
+  --bg:#141416; --surface:#1e1e22; --fg:#f2f2f4; --muted:#a6a6b0; --line:#34343c;
+  --ink:#8dbbe6; --ink-fg:#0f1530; --ink-soft:#2a2a30; --rule-strong:#4a4a55;
+  --accent:#ffc83d; --accent-fg:#3b2a00; --accent-soft:#3a3016; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#10131b; --surface:#191d29; --fg:#e8ebf4; --muted:#9ca5be; --line:#2c3345;
-  --ink:#8ea9ff; --ink-fg:#0f1530; --ink-soft:#232d52;
-  --accent:#ffc83d; --accent-fg:#3b2a00; --accent-soft:#3a3016;
-  --rule:#252d42; --rule-strong:#35416a; --margin:#b9545a; color-scheme:dark}
+  --bg:#141416; --surface:#1e1e22; --fg:#f2f2f4; --muted:#a6a6b0; --line:#34343c;
+  --ink:#8dbbe6; --ink-fg:#0f1530; --ink-soft:#2a2a30; --rule-strong:#4a4a55;
+  --accent:#ffc83d; --accent-fg:#3b2a00; --accent-soft:#3a3016; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -33,7 +37,8 @@ img{max-width:100%;height:auto}
 a{color:var(--ink);text-underline-offset:.15em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
-h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0;font-family:var(--titres)}
+h2::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.45em;background:var(--outil);border-radius:0 .3em 0 .3em}
 h1{font-size:clamp(2rem,5.5vw,3rem)}
 h2{font-size:1.65rem;margin-bottom:.6em}
 h3{font-size:1.2rem;margin-bottom:.4em}
@@ -44,24 +49,56 @@ p,ul,ol{margin:0 0 1em}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--ink-fg);padding:10px 16px;border-radius:8px;z-index:10}
 .skip:focus{left:8px}
 
-/* En-tête du site */
-.site-head{background:var(--surface);border-bottom:1px solid var(--line)}
-.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:12px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--fg);text-decoration:none;font-weight:700;font-size:1.1rem}
-.brand img{width:40px;height:40px;border-radius:10px}
-.site-head nav{display:flex;gap:6px 20px;flex-wrap:wrap}
-.site-head nav a{color:var(--fg);padding:6px 2px;font-weight:700}
+/* En-tête : signature manastria, nom du site, frise */
+.reserve{position:absolute}
+.haut,.reduite{background:var(--bleu);color:#fff}
+.signature{display:flex;align-items:center;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid #ffffff40}
+.signature a{color:#fff;text-decoration:none}
+.signature nav a{padding:6px 0}
+.signature a:hover,.reduite nav a:hover,.retour:hover span{text-decoration:underline;text-underline-offset:.2em}
+.marque{display:inline-flex;align-items:center;gap:9px;font-family:var(--titres);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.marque svg{width:26px;height:24px;fill:currentColor}
+.signature nav{display:flex;gap:2px 18px;flex-wrap:wrap;font-size:.95rem}
+.bande{position:relative;overflow:hidden}
+.filigrane{position:absolute;right:18px;bottom:-52px;width:224px;height:208px;fill:currentColor;opacity:.13}
+.outil{position:relative;display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;padding-block:24px 28px}
+.logo{display:block;border:3px solid var(--creme);border-radius:17px}
+.outil h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em}
+.outil p{margin:4px 0 0;font-size:1.1rem}
+.retour{display:flex;align-items:center;gap:16px;color:#fff;text-decoration:none;font-family:var(--titres);font-weight:800;font-size:1.5rem;line-height:1.2}
+.court .outil{padding-block:18px}
+.court .filigrane{bottom:-90px}
+.ouvrir{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border:2px solid var(--creme);border-radius:0 1rem 0 1rem;background:var(--outil);color:#fff;font-weight:700;text-decoration:none}
+.outil .ouvrir{margin-top:14px}
+.haut a:focus-visible,.reduite a:focus-visible{outline-color:#fff}
+.frise{height:.9rem;border-top:.25rem solid var(--creme);background:linear-gradient(90deg,#0f766e 25%,#e89618 0 50%,#5b3a9e 0 75%,#a8305a 0)}
+
+/* Barre réduite (voir site.js) */
+.reduite{position:fixed;inset:0 0 auto 0;z-index:5;box-shadow:0 2px 8px #0004;transform:translateY(-110%);visibility:hidden;transition:transform .2s,visibility .2s}
+.reduite.visible{transform:none;visibility:visible}
+.reduite .ligne{display:flex;align-items:center;gap:10px;padding-block:6px}
+.reduite .logo{border-width:2px;border-radius:9px}
+.reduite b{font-family:var(--titres);font-size:1.1rem;line-height:1.2}
+.reduite .ouvrir{margin-left:auto;min-height:40px;padding:2px 14px;font-size:1rem;white-space:nowrap}
+.reduite nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding-bottom:8px;font-size:.95rem}
+.reduite nav a{color:#fff;text-decoration:none}
+.reduite .frise{height:.5rem;border-top-width:.15rem}
+section[id],#changer-de-semaine,#avertissement-windows{scroll-margin-top:7.5rem}
+@media (max-width:34rem){
+  .filigrane{width:144px;height:134px;bottom:-32px;opacity:.1}
+  .reduite nav{display:none}
+  section[id],#changer-de-semaine,#avertissement-windows{scroll-margin-top:4.5rem}
+}
+
+/* L’icône de MyDevoirs a un fond transparent : on la pose sur une tuile crème. */
+.logo{background:var(--creme);padding:3px;width:70px;height:70px;object-fit:contain}
+.reduite .logo{width:36px;height:36px;padding:2px}
+.outil .petit{font-size:.98rem;opacity:.9}
 
 /* Présentation */
-.ruled{height:40px;border-bottom:1px solid var(--rule-strong);
-  background-image:
-    linear-gradient(90deg,transparent 46px,var(--margin) 46px,var(--margin) 48px,transparent 48px),
-    repeating-linear-gradient(180deg,var(--rule-strong) 0 1px,transparent 1px 10px);
-  background-color:var(--surface)}
-.hero{padding-block:clamp(28px,6vw,56px) 12px}
+.hero{padding-block:28px 12px}
 .hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 40px;align-items:center}
-.kicker{font-weight:700;letter-spacing:.04em;color:var(--muted);margin-bottom:.8em}
-.lead{font-size:1.25rem;margin-top:1em;max-width:62ch}
+.lead{font-size:1.25rem;max-width:62ch}
 .notice{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--accent-soft);border:1px solid var(--accent);
   border-radius:12px;padding:12px 16px;margin-top:1.4em;max-width:62ch}
 .badge{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:.85rem;
@@ -97,10 +134,10 @@ code{background:var(--ink-soft);border-radius:6px;padding:1px 6px;font-size:.92e
 
 /* Boutons */
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;
-  background:var(--ink);color:var(--ink-fg);border:2px solid var(--ink);font-weight:700;font-size:1rem;text-decoration:none;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:0 1rem 0 1rem;
+  background:var(--outil);color:#fff;border:2px solid var(--outil);font-weight:700;font-size:1rem;text-decoration:none;text-align:center}
 .btn:hover{filter:brightness(1.12)}
-.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt{background:transparent;color:var(--fg)}
 .btn.alt:hover{background:var(--ink-soft);filter:none}
 
 /* Raccourcis clavier */
@@ -134,4 +171,4 @@ footer p{margin:0}
 footer a{color:var(--muted)}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.site-head,footer,.actions,.ruled{display:none}body{background:#fff;color:#000}}
+@media print{.haut nav,.reduite,.frise,footer,.actions{display:none}.haut{background:none;color:#000}body{background:#fff;color:#000}}
