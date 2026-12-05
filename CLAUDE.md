@@ -36,6 +36,8 @@ Application de prise de devoirs en Python 3.11 / Kivy, empaquetée avec Briefcas
 
 ## Publier le site
 
+Ne jamais nommer un dossier du site `icons/` : Apache réserve cette adresse pour ses propres icônes, les fichiers répondraient 404 (d’où `site/icones/`).
+
 Le site (`site/`) est hébergé chez Infomaniak, dans `sites/manastria.fr/mydevoirs` ; `mydevoirs.manastria.fr` est un alias du site `manastria.fr` (aiguillage dans `../sio-accueil`). Publication à la main, pousser `master` ne suffit pas : `scripted/publier-site.sh --essai`, puis `scripted/publier-site.sh`.
 
 ## Documentation
