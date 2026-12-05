@@ -174,6 +174,8 @@ class TestSettingSemaineCourante(MyDevoirsTestCase):
 
     @freezegun.freeze_time("2026-10-15")
     def test_choisir_la_lettre(self):
+        # setUp a calculé la lettre avec la vraie date, avant que celle-ci soit figée.
+        self.setting._refresh_lettre()
         self.setting._create_popup(self.setting)
         boutons = [
             w for w in self.setting.popup.content.children if isinstance(w, ToggleButton)
