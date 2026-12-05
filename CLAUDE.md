@@ -34,6 +34,10 @@ Application de prise de devoirs en Python 3.11 / Kivy, empaquetée avec Briefcas
 - Garder `ca-certificates` dans `system_requires` (`[tool.briefcase.app.mydevoirs.linux]`) : sans lui, `appimagetool` ne peut pas télécharger son runtime dans l'image Docker.
 - Pour tester l'AppImage : `APPIMAGE_EXTRACT_AND_RUN=1 ./dist/mydevoirs-X.Y.Z-x86_64.AppImage` (évite d'avoir besoin de FUSE).
 
+## Publier le site
+
+Le site (`site/`) est hébergé chez Infomaniak, dans `sites/manastria.fr/mydevoirs` ; `mydevoirs.manastria.fr` est un alias du site `manastria.fr` (aiguillage dans `../sio-accueil`). Publication à la main, pousser `master` ne suffit pas : `scripted/publier-site.sh --essai`, puis `scripted/publier-site.sh`.
+
 ## Documentation
 
 - La documentation est dans `docs/`, en Markdown. Les images du README sont dans `docs/images/`.
@@ -62,5 +66,5 @@ Claude prépare tout en local. Le mainteneur pousse lui-même `master` et le tag
 ## Git et GitHub
 
 - `origin` = `manastria/mydevoirs`. Un clone fait avec `gh repo clone` ajoute aussi `upstream` = `jgirardet/mydevoirs`, projet d'origine qui n'est plus maintenu. Avec deux remotes, toujours passer `-R manastria/mydevoirs` à `gh`, ou lancer `gh repo set-default manastria/mydevoirs`.
-- Le site est publié par `publier-site.yml` à chaque push sur `master` qui touche `site/`. `site/verifier.py` contrôle les fichiers liés.
+- `site/verifier.py` contrôle les fichiers liés ; `scripted/publier-site.sh` le lance avant d’envoyer (voir « Publier le site »).
 - Messages de commit en français, préfixés : `feat:`, `fix:`, `ci:`, `chore:`.

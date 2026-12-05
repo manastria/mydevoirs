@@ -96,7 +96,7 @@ celerybeat-schedule
 .pydevproject
 
 # mkdocs documentation (ce projet n'utilise pas mkdocs ; site/ contient le site
-# de présentation publié sur GitHub Pages, il doit donc être suivi par git)
+# de présentation publié sur mydevoirs.manastria.fr, il doit donc être suivi par git)
 
 # mypy
 .mypy_cache/

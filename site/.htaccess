@@ -1,0 +1,11 @@
+# mydevoirs.manastria.fr : dossier mydevoirs/ du site manastria.fr (Infomaniak, Apache).
+# Publié par scripted/publier-site.sh : ne pas modifier sur le serveur.
+# Le HTTPS et l'aiguillage par nom sont dans le .htaccess racine (../sio-accueil).
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddCharset utf-8 .html .css .txt .xml
+
+RewriteEngine On
+# Adresse directe du dossier (manastria.fr/mydevoirs/…) → son nom de domaine.
+RewriteCond %{THE_REQUEST} \s/+mydevoirs[/?\s]
+RewriteRule ^(.*)$ https://mydevoirs.manastria.fr/$1 [R=302,L]

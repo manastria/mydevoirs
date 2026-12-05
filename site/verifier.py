@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vérifie le site avant publication (lancé par .github/workflows/publier-site.yml).
+"""Vérifie le site avant publication (lancé par scripted/publier-site.sh).
 
 Six contrôles :
   1. tous les fichiers liés par les pages existent bien dans site/ ;
